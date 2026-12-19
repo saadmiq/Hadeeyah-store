@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هَديّة | Hadeeyah — متجر الهدايا الأردني</title>
+
+  <!-- Google Fonts: Cairo & Tajawal for crisp Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            olive: {
+              DEFAULT: '#2C4A3E',
+              light: '#3E6555',
+              dark: '#1F352C',
+              soft: '#EBF0ED'
+            },
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#DFC590',
+              dark: '#A3803D',
+              soft: '#F8F2E4'
+            },
+            burgundy: {
+              DEFAULT: '#8B3A3A',
+              light: '#A84E4E',
+              soft: '#F6ECEC'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif']
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(44, 74, 62, 0.08)',
+            'hover': '0 20px 40px -12px rgba(44, 74, 62, 0.14)',
+            'gold': '0 8px 20px -6px rgba(197, 160, 89, 0.45)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles for subtle Jordanian tatreez-inspired geometric patterns & animations -->
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #FAF7F2;
+      color: #262420;
+      scroll-behavior: smooth;
+    }
+
+    /* Subtle Tatreez Diamond Border Pattern */
+    .tatreez-border {
+      height: 10px;
+      width: 100%;
+      background-image:
+        linear-gradient(135deg, #8B3A3A 25%, transparent 25%),
+        linear-gradient(225deg, #8B3A3A 25%, transparent 25%),
+        linear-gradient(45deg, #C5A059 25%, transparent 25%),
+        linear-gradient(315deg, #2C4A3E 25%, #FAF7F2 25%);
+      background-position: 10px 0, 10px 0, 0 0, 0 0;
+      background-size: 20px 20px;
+      background-repeat: repeat-x;
+      opacity: 0.85;
+    }
+
+    .tatreez-border-subtle {
+      height: 6px;
+      width: 100%;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #C5A059,
+        #C5A059 6px,
+        #2C4A3E 6px,
+        #2C4A3E 12px,
+        #8B3A3A 12px,
+        #8B3A3A 18px,
+        transparent 18px,
+        transparent 24px
+      );
+      opacity: 0.7;
+    }
+
+    /* Subtle Hero Dot/Cross Geometric Background */
+    .hero-pattern {
+      background-color: #2C4A3E;
+      background-image:
+        radial-gradient(rgba(197, 160, 89, 0.16) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(250, 247, 242, 0.06) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A3803D;
+    }
+
+    /* Toast Animation */
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden selection:bg-gold/30 selection:text-olive-dark">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-olive-dark text-ivory/95 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+      <span class="flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        توصيل بنفس اليوم داخل عمّان للطلبات قبل الساعة 4 مساءً
+      </span>
+      <span class="hidden sm:inline text-gold/60">|</span>
+      <span class="text-gold-light font-semibold">توصيل مجاني للطلبات فوق 40 د.أ</span>
+    </div>
+  </div>
+
+  <!-- Sticky Header / Navbar -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-olive/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-olive flex items-center justify-center text-gold shadow-sm group-hover:bg-olive-light transition-colors">
+            <!-- Inline SVG Gift Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 12 20 22 4 22 4 12"></polyline>
+              <rect x="2" y="7" width="20" height="5" rx="1"></rect>
+              <line x1="12" y1="22" x2="12" y2="7"></line>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="text-xl sm:text-2xl font-extrabold text-olive tracking-tight flex items-baseline gap-1.5">
+              <span>هَديّة</span>
+              <span class="text-[11px] font-semibold text-gold-dark tracking-widest hidden sm:inline">HADEEYAH</span>
+            </div>
+            <p class="text-[10px] sm:text-[11px] text-neutral-500 font-medium">عمّان • الأردن</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-neutral-700">
+          <a href="#home" class="hover:text-olive transition-colors">الرئيسية</a>
+          <a href="#products" class="hover:text-olive transition-colors">الأكثر مبيعاً</a>
+          <a href="#categories" class="hover:text-olive transition-colors">التصنيفات</a>
+          <a href="#builder" class="text-burgundy hover:text-burgundy-light transition-colors flex items-center gap-1">
+            <span>صمّم هديتك</span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold"></span>
+          </a>
+          <a href="#contact" class="hover:text-olive transition-colors">تواصل معنا</a>
+        </nav>
+
+        <!-- Action Buttons: Search Toggle, Cart, Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Search Toggle Button -->
+          <button id="searchToggleBtn" type="button" aria-label="بحث عن منتج" class="p-2.5 rounded-xl bg-white border border-olive/10 text-olive hover:bg-olive-soft transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <!-- Cart Button -->
+          <button id="cartOpenBtn" type="button" class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-olive text-white hover:bg-olive-light transition-all shadow-sm active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 10a4 4 0 01-8 0" />
+            </svg>
+            <span class="hidden sm:inline text-sm font-bold">السلة</span>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1 text-xs font-extrabold rounded-full bg-gold text-olive-dark">
+              0
+            </span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" type="button" aria-label="القائمة" class="lg:hidden p-2.5 rounded-xl bg-white border border-olive/10 text-olive hover:bg-olive-soft transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="searchBarContainer" class="hidden pb-4">
+        <div class="relative max-w-2xl mx-auto">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="ابحث عن هدية، عطر، باقة ورد، صندوق ضيافة..."
+            class="w-full py-3 pr-11 pl-10 rounded-2xl bg-white border border-olive/20 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold shadow-sm"
+          />
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-neutral-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <button id="clearSearchBtn" type="button" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-burgundy hover:underline">
+            مسح
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobileNav" class="hidden lg:hidden pb-4 border-t border-olive/10 pt-3">
+        <nav class="flex flex-col gap-1 text-sm font-semibold text-neutral-700">
+          <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-olive-soft hover:text-olive">الرئيسية</a>
+          <a href="#products" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-olive-soft hover:text-olive">الأكثر مبيعاً</a>
+          <a href="#categories" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-olive-soft hover:text-olive">التصنيفات</a>
+          <a href="#builder" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-burgundy-soft text-burgundy">صمّم هديتك الخاصة</a>
+          <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-olive-soft hover:text-olive">تواصل معنا</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="relative hero-pattern text-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Hero Text -->
+          <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs sm:text-sm font-semibold backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+              متجر الهدايا الفاخرة • عمّان، الأردن
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.2] tracking-tight">
+              هدايا تبقى في الذاكرة..
+              <span class="block text-gold-light mt-2">بلمسة أردنية دافئة</span>
+            </h1>
+
+            <p class="text-ivory/85 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-tajawal">
+              ننسّق لك أجمل صناديق الهدايا والورود واللمسات التراثية بعناية فائقة، مع تغليف فاخر وتوصيل سريع إلى باب البيت داخل عمّان وجميع محافظات المملكة.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+              <a href="#products" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gold text-olive-dark font-extrabold text-sm sm:text-base hover:bg-gold-light transition-all shadow-gold active:scale-95 text-center">
+                تسوّق الآن
+              </a>
+              <a href="#builder" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-white/10 border border-white/25 text-white font-bold text-sm sm:text-base hover:bg-white/20 transition-all backdrop-blur-sm text-center">
+                صمّم صندوقك الخاص ✨
+              </a>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/15">
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-gold-light">+1,500</div>
+                <div class="text-[11px] sm:text-xs text-ivory/75">هدية تم توصيلها</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-gold-light">4.9/5</div>
+                <div class="text-[11px] sm:text-xs text-ivory/75">تقييم عملائنا</div>
+              </div>
+              <div>
+                <div class="text-xl sm:text-2xl font-extrabold text-gold-light">نفس اليوم</div>
+                <div class="text-[11px] sm:text-xs text-ivory/75">توصيل داخل عمّان</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Showcase Card (Pure SVG & CSS Composition - Zero broken images) -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md">
+              <!-- Decorative Glow -->
+              <div class="absolute -inset-4 bg-gold/20 blur-3xl rounded-full"></div>
+
+              <!-- Main Showcase Card -->
+              <div class="relative bg-ivory text-olive-dark rounded-[2rem] p-6 sm:p-8 shadow-2xl border-2 border-gold/40">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-burgundy text-white text-xs font-bold">الأكثر طلباً</span>
+                  <span class="text-xs font-bold text-gold-dark">إصدار التراث الأردني</span>
+                </div>
+
+                <!-- Bespoke Illustrated Gift Box Graphic -->
+                <div class="rounded-2xl bg-gradient-to-br from-olive-soft via-ivory to-gold-soft p-6 flex items-center justify-center mb-5 border border-olive/10">
+                  <svg viewBox="0 0 220 180" class="w-48 h-40 drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Box Base -->
+                    <rect x="35" y="75" width="150" height="82" rx="10" fill="#2C4A3E" />
+                    <!-- Tatreez Decorative Band on Box -->
+                    <rect x="35" y="110" width="150" height="14" fill="#8B3A3A" />
+                    <path d="M50 117 L56 112 L62 117 L56 122 Z M74 117 L80 112 L86 117 L80 122 Z M134 117 L140 112 L146 117 L140 122 Z M158 117 L164 112 L170 117 L164 122 Z" fill="#C5A059" />
+                    <!-- Box Lid -->
+                    <rect x="27" y="55" width="166" height="24" rx="7" fill="#3E6555" />
+                    <!-- Vertical Gold Ribbon -->
+                    <rect x="100" y="55" width="20" height="102" fill="#C5A059" />
+                    <!-- Ribbon Bow -->
+                    <path d="M110 55 C85 20, 50 35, 82 55 Z" fill="#C5A059" />
+                    <path d="M110 55 C135 20, 170 35, 138 55 Z" fill="#C5A059" />
+                    <path d="M110 55 C92 32, 70 40, 92 55 Z" fill="#DFC590" />
+                    <path d="M110 55 C128 32, 150 40, 128 55 Z" fill="#DFC590" />
+                    <circle cx="110" cy="54" r="9" fill="#A3803D" />
+                    <!-- Small Sparkles -->
+                    <circle cx="48" cy="34" r="3" fill="#C5A059" />
+                    <circle cx="174" cy="40" r="2.5" fill="#8B3A3A" />
+                    <circle cx="162" cy="24" r="2" fill="#C5A059" />
+                  </svg>
+                </div>
+
+                <h3 class="text-xl font-extrabold text-olive">صندوق الضيافة الأردنية</h3>
+                <p class="text-xs sm:text-sm text-neutral-600 mt-1.5 leading-relaxed">
+                  قهوة بالهيل الفاخرة، زعتر بلدي من جبال السلط، ومج فخاري مصنوع يدوياً بتغليف هدية راقٍ.
+                </p>
+
+                <div class="flex items-center justify-between mt-5 pt-4 border-t border-olive/10">
+                  <div>
+                    <span class="text-xs text-neutral-500 block">السعر</span>
+                    <span class="text-2xl font-black text-olive">32 د.أ</span>
+                  </div>
+                  <button onclick="addToCart(1)" class="px-5 py-2.5 rounded-xl bg-olive text-white text-sm font-bold hover:bg-olive-light transition-all active:scale-95 shadow-sm">
+                    أضف للسلة
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Subtle Tatreez Divider at Bottom of Hero -->
+      <div class="tatreez-border"></div>
+    </section>
+
+    <!-- 2. FEATURES / TRUST STRIP -->
+    <section class="bg-white border-b border-olive/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-ivory/70">
+            <div class="w-11 h-11 rounded-xl bg-olive-soft text-olive flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-olive">توصيل بنفس اليوم</h4>
+              <p class="text-[11px] text-neutral-500">داخل عمّان وكافة المحافظات</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-ivory/70">
+            <div class="w-11 h-11 rounded-xl bg-gold-soft text-gold-dark flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-olive">تغليف وبطاقة مجانية</h4>
+              <p class="text-[11px] text-neutral-500">نكتب رسالتك بخط أنيق</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-ivory/70">
+            <div class="w-11 h-11 rounded-xl bg-burgundy-soft text-burgundy flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-olive">دفع مرن وآمن</h4>
+              <p class="text-[11px] text-neutral-500">عند الاستلام أو كليك (CliQ)</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-ivory/70">
+            <div class="w-11 h-11 rounded-xl bg-olive-soft text-olive flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-olive">هدايا الشركات والمناسبات</h4>
+              <p class="text-[11px] text-neutral-500">تنسيق خاص بكميات كبيرة</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CATEGORIES & PRODUCTS GRID -->
+    <section id="categories" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-gold-dark font-bold text-sm tracking-wide">مجموعاتنا المختارة</span>
+          <h2 id="products" class="text-2xl sm:text-3xl font-extrabold text-olive mt-1">اختر الهدية المثالية لكل مناسبة</h2>
+        </div>
+        <p id="resultsCount" class="text-sm text-neutral-500 font-medium">عرض 9 منتجات</p>
+      </div>
+
+      <!-- Interactive Category Filter Pills -->
+      <div id="categoryPills" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6 no-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-olive/10">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-olive-soft text-olive flex items-center justify-center text-3xl">🎁</div>
+        <h3 class="text-lg font-bold text-olive">لم نجد منتجات مطابقة لبحثك</h3>
+        <p class="text-sm text-neutral-500 mt-1 mb-5">جرّب البحث بكلمة أخرى أو تصفّح جميع التصنيفات.</p>
+        <button id="resetFiltersBtn" type="button" class="px-6 py-2.5 rounded-xl bg-olive text-white text-sm font-bold hover:bg-olive-light transition-colors">
+          عرض كل الهدايا
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE CUSTOM GIFT BOX BUILDER -->
+    <section id="builder" class="py-12 sm:py-16 bg-white border-y border-olive/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold-soft text-gold-dark text-xs font-bold mb-3">
+            تجربة تفاعلية
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-olive">صمّم صندوق هديتك بنفسك</h2>
+          <p class="text-neutral-600 text-sm sm:text-base mt-2">
+            في 3 خطوات بسيطة، اختر الصندوق والإضافات التي يحبها من تهديه واكتب رسالتك الخاصة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Builder Steps -->
+          <div class="lg:col-span-8 space-y-6">
+
+            <!-- Step 1: Choose Box Type -->
+            <div class="bg-ivory rounded-3xl p-5 sm:p-6 border border-olive/10">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-8 rounded-full bg-olive text-gold-light font-extrabold text-sm flex items-center justify-center">1</span>
+                <h3 class="text-lg font-bold text-olive">اختر نوع الصندوق</h3>
+              </div>
+              <div id="builderBoxOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Step 2: Choose Add-ons -->
+            <div class="bg-ivory rounded-3xl p-5 sm:p-6 border border-olive/10">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-full bg-olive text-gold-light font-extrabold text-sm flex items-center justify-center">2</span>
+                  <h3 class="text-lg font-bold text-olive">اختر الإضافات</h3>
+                </div>
+                <span class="text-xs text-neutral-500 font-medium">يمكنك اختيار أكثر من إضافة</span>
+              </div>
+              <div id="builderAddonOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Step 3: Gift Message -->
+            <div class="bg-ivory rounded-3xl p-5 sm:p-6 border border-olive/10">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-8 rounded-full bg-olive text-gold-light font-extrabold text-sm flex items-center justify-center">3</span>
+                <h3 class="text-lg font-bold text-olive">اكتب رسالة الإهداء</h3>
+              </div>
+              <textarea
+                id="builderMessage"
+                rows="3"
+                placeholder="مثال: كل عام وأنت بألف خير.. هدية بسيطة لتسعد قلبك"
+                class="w-full p-4 rounded-2xl bg-white border border-olive/20 text-sm focus:outline-none focus:ring-2 focus:ring-gold resize-none"
+              ></textarea>
+              <p class="text-[11px] text-neutral-500 mt-2">تُكتب الرسالة يدوياً على بطاقة إهداء فاخرة وتُضاف مجاناً مع الصندوق.</p>
+            </div>
+          </div>
+
+          <!-- Live Summary Card -->
+          <div class="lg:col-span-4 lg:sticky lg:top-24">
+            <div class="bg-olive text-white rounded-3xl p-6 shadow-hover relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gold via-burgundy to-gold"></div>
+              <h3 class="text-xl font-extrabold mb-1">ملخص صندوقك الخاص</h3>
+              <p class="text-xs text-ivory/75 mb-5">جاهز للتنسيق والتغليف الفاخر</p>
+
+              <div id="builderSummaryList" class="space-y-3 text-sm border-y border-white/15 py-4 mb-5">
+                <!-- Populated by JS -->
+              </div>
+
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-ivory/80 font-medium">الإجمالي</span>
+                <span id="builderTotalPrice" class="text-3xl font-black text-gold-light">0 د.أ</span>
+              </div>
+
+              <button
+                id="addCustomBoxBtn"
+                type="button"
+                class="w-full py-3.5 rounded-2xl bg-gold text-olive-dark font-extrabold text-base hover:bg-gold-light transition-all shadow-gold active:scale-95"
+              >
+                إضافة الصندوق للسلة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Tatreez Footer Border -->
+  <div class="tatreez-border-subtle"></div>
+
+  <!-- 5. FOOTER -->
+  <footer id="contact" class="bg-olive-dark text-ivory/90 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+
+        <!-- Brand Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-olive flex items-center justify-center text-gold border border-gold/30">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                <rect x="2" y="7" width="20" height="5" rx="1"></rect>
+                <line x1="12" y1="22" x2="12" y2="7"></line>
+              </svg>
+            </div>
+            <span class="text-2xl font-extrabold text-white">هَديّة</span>
+          </div>
+          <p class="text-sm text-ivory/75 leading-relaxed">
+            متجركم الأول في عمّان لتنسيق صناديق الهدايا الفاخرة، الورود، واللمسات التراثية الأردنية بكل حب وإتقان.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold mb-4">روابط سريعة</h4>
+          <ul class="space-y-2.5 text-sm text-ivory/75">
+            <li><a href="#home" class="hover:text-gold-light transition-colors">الرئيسية</a></li>
+            <li><a href="#products" class="hover:text-gold-light transition-colors">الأكثر مبيعاً</a></li>
+            <li><a href="#categories" class="hover:text-gold-light transition-colors">التصنيفات</a></li>
+            <li><a href="#builder" class="hover:text-gold-light transition-colors">صمّم هديتك الخاصة</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div>
+          <h4 class="text-white font-bold mb-4">تواصل معنا</h4>
+          <ul class="space-y-2.5 text-sm text-ivory/75">
+            <li class="flex items-center gap-2">📍 عمّان، الأردن — شارع المدينة المنورة</li>
+            <li class="flex items-center gap-2" dir="ltr">📞 +962 79 000 1234</li>
+            <li class="flex items-center gap-2">✉️ hello@hadeeyah.jo</li>
+          </ul>
+        </div>
+
+        <!-- Working Hours & Social -->
+        <div>
+          <h4 class="text-white font-bold mb-4">أوقات العمل</h4>
+          <p class="text-sm text-ivory/75 mb-4">يومياً من الساعة 10:00 صباحاً حتى 10:00 مساءً</p>
+          <div class="flex items-center gap-3">
+            <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold hover:text-olive-dark flex items-center justify-center transition-colors text-xs font-bold">IG</a>
+            <a href="#contact" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold hover:text-olive-dark flex items-center justify-center transition-colors text-xs font-bold">WA</a>
+            <a href="#contact" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-gold hover:text-olive-dark flex items-center justify-center transition-colors text-xs font-bold">FB</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-ivory/60">
+        © 2026 هَديّة (Hadeeyah) — جميع الحقوق محفوظة. صُمّم بكل حب في عمّان، الأردن.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS & DRAWERS ================= -->
+
+  <!-- Slide-over Shopping Cart Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/45 backdrop-blur-[2px]"></div>
+    <aside class="absolute top-0 left-0 h-full w-full max-w-md bg-ivory shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between px-6 py-4 bg-white border-b border-olive/10">
+        <div class="flex items-center gap-2.5">
+          <h3 class="text-lg font-extrabold text-olive">سلة المشتريات</h3>
+          <span id="drawerCartCount" class="px-2 py-0.5 text-xs font-bold rounded-full bg-gold-soft text-gold-dark">0</span>
+        </div>
+        <button id="cartCloseBtn" type="button" class="p-2 rounded-xl hover:bg-olive-soft text-neutral-600 transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Drawer Items -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Drawer Footer / Totals -->
+      <div class="bg-white border-t border-olive/10 p-5 space-y-4">
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between text-neutral-600">
+            <span>المجموع الفرعي</span>
+            <span id="cartSubtotal" class="font-bold text-olive">0 د.أ</span>
+          </div>
+          <div class="flex justify-between text-neutral-600">
+            <span>التوصيل (داخل عمّان)</span>
+            <span id="cartDelivery" class="font-bold text-olive">2 د.أ</span>
+          </div>
+          <div id="freeDeliveryHint" class="text-[11px] text-burgundy font-medium">
+            أضف بقيمة 40 د.أ للحصول على توصيل مجاني!
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-olive pt-2 border-t border-olive/10">
+            <span>الإجمالي</span>
+            <span id="cartTotal">0 د.أ</span>
+          </div>
+        </div>
+
+        <button
+          id="openCheckoutBtn"
+          type="button"
+          class="w-full py-3.5 rounded-2xl bg-olive text-white font-extrabold text-sm hover:bg-olive-light transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          إتمام الطلب
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="productModalBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
+    <div class="relative bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <button id="closeProductModalBtn" type="button" class="absolute top-4 left-4 z-10 w-9 h-9 rounded-full bg-white/90 text-neutral-700 hover:bg-ivory shadow-sm flex items-center justify-center font-bold">
+        ✕
+      </button>
+      <div id="productModalContent">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="checkoutBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-[2px]"></div>
+    <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-xl font-extrabold text-olive">إتمام الطلب</h3>
+        <button id="closeCheckoutBtn" type="button" class="p-2 rounded-xl hover:bg-olive-soft text-neutral-600">✕</button>
+      </div>
+
+      <form id="checkoutForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-neutral-700 mb-1.5">الاسم الكامل</label>
+          <input required type="text" id="custName" placeholder="مثال: أحمد المجالي" class="w-full px-4 py-3 rounded-xl bg-ivory border border-olive/15 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-neutral-700 mb-1.5">رقم الهاتف</label>
+            <input required type="tel" id="custPhone" placeholder="079XXXXXXX" class="w-full px-4 py-3 rounded-xl bg-ivory border border-olive/15 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-neutral-700 mb-1.5">المدينة / المحافظة</label>
+            <select id="custCity" class="w-full px-4 py-3 rounded-xl bg-ivory border border-olive/15 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
+              <option value="عمّان">عمّان</option>
+              <option value="إربد">إربد</option>
+              <option value="الزرقاء">الزرقاء</option>
+              <option value="العقبة">العقبة</option>
+              <option value="السلط">السلط</option>
+              <option value="مأدبا">مأدبا</option>
+              <option value="الكرك">الكرك</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-neutral-700 mb-1.5">العنوان التفصيلي</label>
+          <input required type="text" id="custAddress" placeholder="المنطقة، اسم الشارع، رقم البناية" class="w-full px-4 py-3 rounded-xl bg-ivory border border-olive/15 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-neutral-700 mb-2">طريقة الدفع</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-olive/20 bg-ivory cursor-pointer has-[:checked]:border-olive has-[:checked]:bg-olive-soft">
+              <input type="radio" name="paymentMethod" value="الدفع عند الاستلام" checked class="accent-olive" />
+              <span class="text-xs sm:text-sm font-bold text-olive">عند الاستلام</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-olive/20 bg-ivory cursor-pointer has-[:checked]:border-olive has-[:checked]:bg-olive-soft">
+              <input type="radio" name="paymentMethod" value="كليك (CliQ)" class="accent-olive" />
+              <span class="text-xs sm:text-sm font-bold text-olive">كليك (CliQ)</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-olive text-white font-extrabold text-sm hover:bg-olive-light transition-all shadow-sm mt-2">
+          تأكيد الطلب الآن
+        </button>
+      </form>
+
+      <!-- Order Confirmation State (Hidden by default) -->
+      <div id="orderConfirmation" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-olive-soft text-olive flex items-center justify-center text-3xl">✓</div>
+        <h4 class="text-2xl font-extrabold text-olive">تم استلام طلبك بنجاح!</h4>
+        <p id="confirmationDetails" class="text-sm text-neutral-600 leading-relaxed"></p>
+        <button id="doneOrderBtn" type="button" class="px-8 py-3 rounded-2xl bg-gold text-olive-dark font-extrabold text-sm hover:bg-gold-light transition-colors">
+          العودة للمتجر
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // --------- DATA: Categories & Products ---------
+    const categories = [
+      'الكل',
+      'صناديق هدايا',
+      'ورد وباقات',
+      'عطور وبخور',
+      'لمسات تراثية أردنية',
+      'شوكولاتة وضيافة'
+    ];
+
+    const products = [
+      {
+        id: 1,
+        name: 'صندوق الضيافة الأردنية',
+        category: 'لمسات تراثية أردنية',
+        price: 32,
+        badge: 'الأكثر مبيعاً',
+        badgeColor: 'bg-burgundy text-white',
+        emoji: '☕',
+        gradient: 'from-olive-soft via-ivory to-gold-soft',
+        shortDesc: 'قهوة بالهيل، زعتر بلدي من السلط، ومج فخاري مصنوع يدوياً.',
+        fullDesc: 'تجربة ضيافة أردنية أصيلة في صندوق خشبي فاخر. يضم قهوة عربية محمصة بالهيل، عبوة زعتر بلدي فاخر بزيت الزيتون، ومج فخاري بتصميم تراثي مع بطاقة إهداء مجانية.'
+      },
+      {
+        id: 2,
+        name: 'باقة الجوري مع شوكولاتة بلجيكية',
+        category: 'ورد وباقات',
+        price: 29,
+        badge: 'توصيل نفس اليوم',
+        badgeColor: 'bg-olive text-white',
+        emoji: '🌹',
+        gradient: 'from-burgundy-soft via-ivory to-gold-soft',
+        shortDesc: 'تنسيق ورد جوري أحمر فاخر مع علبة شوكولاتة بلجيكية منتقاة.',
+        fullDesc: 'باقة رومانسية وأنيقة تضم 15 وردة جوري حمراء طازجة مغلفة بورق كتان راقٍ وشريط ذهبي، مرفقة بعلبة شوكولاتة بلجيكية فاخرة بوزن 250 غرام.'
+      },
+      {
+        id: 3,
+        name: 'طقم عطر عود ومبخرة سيراميك',
+        category: 'عطور وبخور',
+        price: 45,
+        badge: 'فاخر',
+        badgeColor: 'bg-gold text-olive-dark',
+        emoji: '🪔',
+        gradient: 'from-gold-soft via-ivory to-olive-soft',
+        shortDesc: 'عطر عود شرقي مركز مع مبخرة سيراميك أنيقة ورقائق بخور.',
+        fullDesc: 'هدية راقية لمحبي الفخامة. تحتوي على عطر عود مركز بحجم 100 مل، مبخرة سيراميك مصممة يدوياً باللون الكريمي، وعلبة بخور كمبودي فاخر.'
+      },
+      {
+        id: 4,
+        name: 'صندوق عيد ميلاد فاخر',
+        category: 'صناديق هدايا',
+        price: 26,
+        badge: 'جديد',
+        badgeColor: 'bg-olive text-white',
+        emoji: '🎁',
+        gradient: 'from-olive-soft via-white to-burgundy-soft',
+        shortDesc: 'شمعة معطرة، كوب سيراميك أنيق، وإطار صور مع تغليف احتفالي.',
+        fullDesc: 'اجعل يوم ميلاد من تحب مميزاً! يضم الصندوق شمعة معطرة برائحة الفانيليا والعنبر، كوب سيراميك، إطار صور خشبي أنيق، وبطاقة معايدة.'
+      },
+      {
+        id: 5,
+        name: 'شال مطرز بتغليف هدية أنيق',
+        category: 'لمسات تراثية أردنية',
+        price: 22,
+        badge: 'الأكثر مبيعاً',
+        badgeColor: 'bg-burgundy text-white',
+        emoji: '🧣',
+        gradient: 'from-burgundy-soft via-ivory to-olive-soft',
+        shortDesc: 'شال تراثي بنقشة التطريز الأردني اليدوي داخل علبة هدايا راقية.',
+        fullDesc: 'قطعة فنية تحمل عبق التراث الأردني، منسوجة بخامة ناعمة ومزينة بتطريز أنيق. تأتي داخل علبة هدايا فاخرة بشريط ستان ذهبي.'
+      },
+      {
+        id: 6,
+        name: 'بوكس قهوة مختصة وأكواب سيراميك',
+        category: 'صناديق هدايا',
+        price: 34,
+        badge: 'جديد',
+        badgeColor: 'bg-olive text-white',
+        emoji: '🫖',
+        gradient: 'from-gold-soft via-ivory to-olive-soft',
+        shortDesc: 'محصول قهوة مختصة محمصة في عمّان مع كوبين سيراميك.',
+        fullDesc: 'لمحبي القهوة المختصة! يحتوي الصندوق على كيسين من القهوة المختصة الطازجة، كوبين من السيراميك المصنوع يدوياً، وشمعة صغيرة برائحة القهوة.'
+      },
+      {
+        id: 7,
+        name: 'سلة شوكولاتة ومكسرات مشكلة',
+        category: 'شوكولاتة وضيافة',
+        price: 38,
+        badge: 'توصيل نفس اليوم',
+        badgeColor: 'bg-olive text-white',
+        emoji: '🍫',
+        gradient: 'from-gold-soft via-ivory to-burgundy-soft',
+        shortDesc: 'سلة خيزران فاخرة تضم شوكولاتة محشوة ومكسرات محمصة طازجة.',
+        fullDesc: 'مناسبة للزيارات العائلية والتهاني. سلة خيزران مزينة بالورود المجففة وتحتوي على تشكيلة واسعة من الشوكولاتة الفاخرة والمكسرات الملكية المحمصة.'
+      },
+      {
+        id: 8,
+        name: 'طقم عناية بزيت الزيتون الأردني',
+        category: 'عطور وبخور',
+        price: 24,
+        badge: 'طبيعي 100%',
+        badgeColor: 'bg-olive-light text-white',
+        emoji: '🫒',
+        gradient: 'from-olive-soft via-ivory to-gold-soft',
+        shortDesc: 'صابون طبيعي بزيت الزيتون البكر، ليفة طبيعية، وشمعة استرخاء.',
+        fullDesc: 'منتجات طبيعية أردنية للعناية والاسترخاء، تتكون من قطعتي صابون زيت زيتون معطر باللافندر والورد الجوري، زيت عطري طبيعي، وشمعة مهدئة.'
+      },
+      {
+        id: 9,
+        name: 'فازة ورود موسمية فاخرة',
+        category: 'ورد وباقات',
+        price: 35,
+        badge: 'جديد',
+        badgeColor: 'bg-gold text-olive-dark',
+        emoji: '💐',
+        gradient: 'from-burgundy-soft via-white to-gold-soft',
+        shortDesc: 'تشكيلة ورود طبيعية موسمية منسّقة داخل فازة زجاجية أنيقة.',
+        fullDesc: 'تنسيق فريد يجمع بين درجات الأبيض، الوردي الهادئ، والأخضر الطبيعي داخل فازة زجاجية قابلة لإعادة الاستخدام لتزيين المنزل أو المكتب.'
+      }
+    ];
+
+    // Custom Gift Box Builder Data
+    const boxOptions = [
+      { id: 'wood', name: 'صندوق خشبي فاخر', price: 12, desc: 'قابل للاحتفاظ به وتزيينه', emoji: '🪵' },
+      { id: 'cardboard', name: 'صندوق كرتون أنيق', price: 6, desc: 'بتغليف ذهبي ناعم', emoji: '📦' },
+      { id: 'basket', name: 'سلة خيزران طبيعية', price: 10, desc: 'مثالية للضيافة والورود', emoji: '🧺' }
+    ];
+
+    const addonOptions = [
+      { id: 'choc', name: 'شوكولاتة بلجيكية فاخرة', price: 8, emoji: '🍫' },
+      { id: 'candle', name: 'شمعة معطرة بالعنبر والفانيليا', price: 7, emoji: '🕯️' },
+      { id: 'rose', name: 'تنسيق ورد طبيعي داخل الصندوق', price: 9, emoji: '🌹' },
+      { id: 'coffee', name: 'قهوة عربية بالهيل (250غ)', price: 6, emoji: '☕' },
+      { id: 'card', name: 'كرت إهداء مكتوب بخط اليد', price: 0, emoji: '💌' }
+    ];
+
+    // --------- STATE ---------
+    let activeCategory = 'الكل';
+    let searchQuery = '';
+    let cart = [];
+    let selectedBox = boxOptions[0];
+    let selectedAddons = ['choc', 'card'];
+
+    // --------- DOM REFERENCES ---------
+    const categoryPillsEl = document.getElementById('categoryPills');
+    const productGridEl = document.getElementById('productGrid');
+    const resultsCountEl = document.getElementById('resultsCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchToggleBtn = document.getElementById('searchToggleBtn');
+    const searchBarContainer = document.getElementById('searchBarContainer');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+
+    // Cart DOM
+    const cartCountBadge = document.getElementById('cartCountBadge');
+    const drawerCartCount = document.getElementById('drawerCartCount');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartOpenBtn = document.getElementById('cartOpenBtn');
+    const cartCloseBtn = document.getElementById('cartCloseBtn');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartSubtotalEl = document.getElementById('cartSubtotal');
+    const cartDeliveryEl = document.getElementById('cartDelivery');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const freeDeliveryHint = document.getElementById('freeDeliveryHint');
+    const openCheckoutBtn = document.getElementById('openCheckoutBtn');
+
+    // Modals DOM
+    const productModal = document.getElementById('productModal');
+    const productModalContent = document.getElementById('productModalContent');
+    const closeProductModalBtn = document.getElementById('closeProductModalBtn');
+    const productModalBackdrop = document.getElementById('productModalBackdrop');
+
+    const checkoutModal = document.getElementById('checkoutModal');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const closeCheckoutBtn = document.getElementById('closeCheckoutBtn');
+    const checkoutBackdrop = document.getElementById('checkoutBackdrop');
+    const orderConfirmation = document.getElementById('orderConfirmation');
+    const confirmationDetails = document.getElementById('confirmationDetails');
+    const doneOrderBtn = document.getElementById('doneOrderBtn');
+
+    // --------- TOAST HELPER ---------
+    function showToast(message) {
+      const toastContainer = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast-enter bg-olive-dark text-white px-4 py-3 rounded-2xl shadow-lg border border-gold/40 text-xs sm:text-sm font-bold flex items-center gap-2';
+      toast.innerHTML = `<span class="text-gold-light">✓</span><span>${message}</span>`;
+      toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2500);
+    }
+
+    // --------- RENDER CATEGORIES ---------
+    function renderCategories() {
+      categoryPillsEl.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all border ${
+              isActive
+                ? 'bg-olive text-white border-olive shadow-sm'
+                : 'bg-white text-neutral-700 border-olive/15 hover:border-gold hover:text-olive'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    // --------- RENDER PRODUCTS ---------
+    function renderProducts() {
+      const filtered = products.filter(p => {
+        const matchesCat = activeCategory === 'الكل' || p.category === activeCategory;
+        const matchesSearch = !searchQuery || p.name.includes(searchQuery) || p.shortDesc.includes(searchQuery) || p.category.includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      resultsCountEl.textContent = `عرض ${filtered.length} ${filtered.length === 1 ? 'منتج' : 'منتجات'}`;
+
+      if (filtered.length === 0) {
+        productGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      productGridEl.innerHTML = filtered.map(p => `
+        <article class="bg-white rounded-3xl border border-olive/10 shadow-soft hover:shadow-hover transition-all duration-300 overflow-hidden flex flex-col group">
+          <!-- Curated Visual Header (SVG/Gradient Aesthetic) -->
+          <div class="relative h-48 bg-gradient-to-br ${p.gradient} flex items-center justify-center p-6">
+            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-[11px] font-bold shadow-sm ${p.badgeColor}">
+              ${p.badge}
+            </span>
+            <div class="w-24 h-24 rounded-3xl bg-white/80 backdrop-blur-sm border border-white flex items-center justify-center text-5xl shadow-sm group-hover:scale-110 transition-transform duration-300">
+              ${p.emoji}
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-5 flex-1 flex flex-col">
+            <div class="text-[11px] font-bold text-gold-dark mb-1">${p.category}</div>
+            <h3 class="text-lg font-extrabold text-olive leading-snug">${p.name}</h3>
+            <p class="text-xs sm:text-sm text-neutral-600 mt-1.5 leading-relaxed flex-1">${p.shortDesc}</p>
+
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-olive/10">
+              <div class="text-xl font-black text-olive">${p.price} <span class="text-xs font-bold text-neutral-500">د.أ</span></div>
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="openProductModal(${p.id})"
+                  class="px-3 py-2 rounded-xl bg-ivory text-olive text-xs font-bold hover:bg-olive-soft transition-colors border border-olive/10"
+                >
+                  تفاصيل
+                </button>
+                <button
+                  type="button"
+                  onclick="addToCart(${p.id})"
+                  class="px-4 py-2 rounded-xl bg-olive text-white text-xs font-bold hover:bg-olive-light transition-all active:scale-95"
+                >
+                  إضافة للسلة
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // --------- PRODUCT MODAL ---------
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+
+      productModalContent.innerHTML = `
+        <div class="h-52 bg-gradient-to-br ${p.gradient} flex items-center justify-center relative">
+          <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold ${p.badgeColor}">${p.badge}</span>
+          <div class="w-28 h-28 rounded-3xl bg-white/85 flex items-center justify-center text-6xl shadow-md">${p.emoji}</div>
+        </div>
+        <div class="p-6">
+          <div class="text-xs font-bold text-gold-dark mb-1">${p.category}</div>
+          <h3 class="text-2xl font-extrabold text-olive">${p.name}</h3>
+          <p class="text-sm text-neutral-600 mt-3 leading-relaxed">${p.fullDesc}</p>
+          <div class="flex items-center gap-2 text-xs text-olive-light font-semibold bg-olive-soft px-3.5 py-2.5 rounded-xl mt-4">
+            <span>🎁</span>
+            <span>يشمل تغليف هدية فاخر وبطاقة إهداء مكتوبة مجاناً</span>
+          </div>
+          <div class="flex items-center justify-between mt-6 pt-4 border-t border-olive/10">
+            <div class="text-2xl font-black text-olive">${p.price} <span class="text-sm font-bold text-neutral-500">د.أ</span></div>
+            <button
+              type="button"
+              onclick="addToCart(${p.id}); closeProductModal();"
+              class="px-6 py-3 rounded-2xl bg-olive text-white font-extrabold text-sm hover:bg-olive-light transition-all active:scale-95"
+            >
+              إضافة للسلة
+            </button>
+          </div>
+        </div>
+      `;
+      productModal.classList.remove('hidden');
+      productModal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      productModal.classList.add('hidden');
+      productModal.classList.remove('flex');
+    }
+
+    // --------- CUSTOM GIFT BOX BUILDER ---------
+    function renderBuilder() {
+      const boxContainer = document.getElementById('builderBoxOptions');
+      const addonContainer = document.getElementById('builderAddonOptions');
+      const summaryList = document.getElementById('builderSummaryList');
+      const totalPriceEl = document.getElementById('builderTotalPrice');
+
+      boxContainer.innerHTML = boxOptions.map(box => {
+        const isSelected = selectedBox.id === box.id;
+        return `
+          <button
+            type="button"
+            onclick="selectBuilderBox('${box.id}')"
+            class="text-right p-4 rounded-2xl border-2 transition-all ${
+              isSelected
+                ? 'border-olive bg-white shadow-sm'
+                : 'border-olive/10 bg-white/60 hover:border-gold'
+            }"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-2xl">${box.emoji}</span>
+              <span class="text-xs font-extrabold text-gold-dark">${box.price} د.أ</span>
+            </div>
+            <div class="text-sm font-bold text-olive">${box.name}</div>
+            <div class="text-[11px] text-neutral-500 mt-0.5">${box.desc}</div>
+          </button>
+        `;
+      }).join('');
+
+      addonContainer.innerHTML = addonOptions.map(addon => {
+        const isChecked = selectedAddons.includes(addon.id);
+        return `
+          <button
+            type="button"
+            onclick="toggleBuilderAddon('${addon.id}')"
+            class="flex items-center justify-between p-3.5 rounded-2xl border-2 transition-all text-right ${
+              isChecked
+                ? 'border-olive bg-white shadow-sm'
+                : 'border-olive/10 bg-white/60 hover:border-gold'
+            }"
+          >
+            <div class="flex items-center gap-3">
+              <span class="text-xl">${addon.emoji}</span>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-olive">${addon.name}</div>
+                <div class="text-[11px] font-semibold ${addon.price === 0 ? 'text-burgundy' : 'text-gold-dark'}">
+                  ${addon.price === 0 ? 'مجاناً' : `+ ${addon.price} د.أ`}
+                </div>
+              </div>
+            </div>
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
+              isChecked ? 'bg-olive text-white' : 'bg-olive/10 text-transparent'
+            }">✓</span>
+          </button>
+        `;
+      }).join('');
+
+      // Summary Calculation
+      let total = selectedBox.price;
+      let summaryHTML = `
+        <div class="flex justify-between items-center">
+          <span>${selectedBox.emoji} ${selectedBox.name}</span>
+          <span class="font-bold text-gold-light">${selectedBox.price} د.أ</span>
+        </div>
+      `;
+
+      selectedAddons.forEach(id => {
+        const addon = addonOptions.find(a => a.id === id);
+        if (!addon) return;
+        total += addon.price;
+        summaryHTML += `
+          <div class="flex justify-between items-center text-ivory/85">
+            <span>${addon.emoji} ${addon.name}</span>
+            <span class="font-bold">${addon.price === 0 ? 'مجاني' : addon.price + ' د.أ'}</span>
+          </div>
+        `;
+      });
+
+      summaryList.innerHTML = summaryHTML;
+      totalPriceEl.textContent = `${total} د.أ`;
+    }
+
+    function selectBuilderBox(id) {
+      selectedBox = boxOptions.find(b => b.id === id) || boxOptions[0];
+      renderBuilder();
+    }
+
+    function toggleBuilderAddon(id) {
+      if (selectedAddons.includes(id)) {
+        selectedAddons = selectedAddons.filter(a => a !== id);
+      } else {
+        selectedAddons.push(id);
+      }
+      renderBuilder();
+    }
+
+    document.getElementById('addCustomBoxBtn').addEventListener('click', () => {
+      const msg = document.getElementById('builderMessage').value.trim();
+      let total = selectedBox.price;
+      const addonNames = [];
+      selectedAddons.forEach(id => {
+        const addon = addonOptions.find(a => a.id === id);
+        if (addon) {
+          total += addon.price;
+          addonNames.push(addon.name);
+        }
+      });
+
+      const customItem = {
+        id: 'custom-' + Date.now(),
+        name: `صندوق هدية مخصّص (${selectedBox.name})`,
+        price: total,
+        emoji: '✨',
+        qty: 1,
+        note: addonNames.join('، ') + (msg ? ` | رسالة: "${msg}"` : '')
+      };
+
+      cart.push(customItem);
+      updateCartUI();
+      showToast('تمت إضافة صندوقك الخاص إلى السلة!');
+      openCart();
+    });
+
+    // --------- SHOPPING CART LOGIC ---------
+    function addToCart(productId) {
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: p.id,
+          name: p.name,
+          price: p.price,
+          emoji: p.emoji,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`تمت إضافة "${p.name}" للسلة`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(i => i.id == id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id != id);
+      }
+      updateCartUI();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(i => i.id != id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      cartCountBadge.textContent = totalItems;
+      drawerCartCount.textContent = totalItems;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="text-center py-12">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-olive-soft flex items-center justify-center text-3xl">🛍️</div>
+            <p class="font-bold text-olive">سلتك فارغة حالياً</p>
+            <p class="text-xs text-neutral-500 mt-1">أضف هدايا مميزة أو صمّم صندوقك الخاص.</p>
+          </div>
+        `;
+        cartSubtotalEl.textContent = '0 د.أ';
+        cartDeliveryEl.textContent = '0 د.أ';
+        cartTotalEl.textContent = '0 د.أ';
+        freeDeliveryHint.textContent = 'التوصيل مجاني للطلبات فوق 40 د.أ داخل عمّان';
+        openCheckoutBtn.disabled = true;
+        return;
+      }
+
+      cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="bg-white p-3.5 rounded-2xl border border-olive/10 flex gap-3 shadow-sm">
+          <div class="w-14 h-14 rounded-xl bg-ivory flex items-center justify-center text-2xl shrink-0">
+            ${item.emoji}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="text-sm font-bold text-olive truncate">${item.name}</h4>
+              <button type="button" onclick="removeItem('${item.id}')" class="text-neutral-400 hover:text-burgundy text-xs font-bold">✕</button>
+            </div>
+            ${item.note ? `<p class="text-[10px] text-neutral-500 mt-0.5 line-clamp-2">${item.note}</p>` : ''}
+            <div class="flex items-center justify-between mt-2.5">
+              <div class="flex items-center gap-2 bg-ivory rounded-lg px-1.5 py-1 border border-olive/10">
+                <button type="button" onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded bg-white text-olive font-bold text-xs hover:bg-olive-soft">-</button>
+                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                <button type="button" onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded bg-white text-olive font-bold text-xs hover:bg-olive-soft">+</button>
+              </div>
+              <span class="text-sm font-extrabold text-olive">${item.price * item.qty} د.أ</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = subtotal >= 40 ? 0 : 2;
+      const total = subtotal + delivery;
+
+      cartSubtotalEl.textContent = `${subtotal} د.أ`;
+      cartDeliveryEl.textContent = delivery === 0 ? 'مجاني 🎉' : `${delivery} د.أ`;
+      cartTotalEl.textContent = `${total} د.أ`;
+
+      if (delivery === 0) {
+        freeDeliveryHint.textContent = 'مبروك! حصلت على توصيل مجاني داخل عمّان.';
+        freeDeliveryHint.className = 'text-[11px] text-olive-light font-bold';
+      } else {
+        freeDeliveryHint.textContent = `أضف بقيمة ${40 - subtotal} د.أ للحصول على توصيل مجاني!`;
+        freeDeliveryHint.className = 'text-[11px] text-burgundy font-medium';
+      }
+
+      openCheckoutBtn.disabled = false;
+    }
+
+    function openCart() {
+      cartOverlay.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCart() {
+      cartOverlay.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // --------- EVENT LISTENERS ---------
+    cartOpenBtn.addEventListener('click', openCart);
+    cartCloseBtn.addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    closeProductModalBtn.addEventListener('click', closeProductModal);
+    productModalBackdrop.addEventListener('click', closeProductModal);
+
+    searchToggleBtn.addEventListener('click', () => {
+      searchBarContainer.classList.toggle('hidden');
+      if (!searchBarContainer.classList.contains('hidden')) {
+        searchInput.focus();
+      }
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderProducts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderProducts();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeCategory = 'الكل';
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCategories();
+      renderProducts();
+    });
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+    });
+
+    // Checkout Modal Listeners
+    openCheckoutBtn.addEventListener('click', () => {
+      closeCart();
+      checkoutForm.classList.remove('hidden');
+      orderConfirmation.classList.add('hidden');
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
+    });
+
+    function closeCheckout() {
+      checkoutModal.classList.add('hidden');
+      checkoutModal.classList.remove('flex');
+    }
+
+    closeCheckoutBtn.addEventListener('click', closeCheckout);
+    checkoutBackdrop.addEventListener('click', closeCheckout);
+    doneOrderBtn.addEventListener('click', closeCheckout);
+
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const city = document.getElementById('custCity').value;
+      const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+      const orderNum = 'HD-' + Math.floor(1000 + Math.random() * 9000);
+
+      confirmationDetails.innerHTML = `
+        شكراً لك يا <strong>${name}</strong>!<br/>
+        رقم طلبك هو <strong class="text-olive">${orderNum}</strong>، وسيتم توصيله إلى <strong>${city}</strong>.<br/>
+        طريقة الدفع: <strong>${payment}</strong>.
+      `;
+
+      checkoutForm.classList.add('hidden');
+      orderConfirmation.classList.remove('hidden');
+      cart = [];
+      updateCartUI();
+      checkoutForm.reset();
+    });
+
+    // --------- INITIALIZE ---------
+    renderCategories();
+    renderProducts();
+    renderBuilder();
+    updateCartUI();
+  </script>
+</body>
+</html>
